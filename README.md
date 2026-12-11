@@ -4,8 +4,8 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=520&lines=%24+sudo+build+--everything;Vibe+coder+%F0%9F%A4%96+games+%2B+learning+apps;Idea+%E2%86%92+prompt+%E2%86%92+playable" alt="typing intro" />
 
-**🤖 Vibe coder** · I turn ideas into games and apps with AI
-**🎮 Roblox games** · **📐 Maths app** · **🎬 Devlogs**
+**🤖 Vibe coder** · I turn ideas into games and apps with AI<br/>
+**🎮 Roblox games** · **📐 Maths app** · **🎬 Devlogs**<br/>
 *Je crée des jeux et des applis avec l'IA, de l'idée jusqu'à quelque chose de jouable.*
 
 </div>
