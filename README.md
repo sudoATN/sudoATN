@@ -66,14 +66,6 @@
 
 ---
 
-### 📊 Activity
-
-<div align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=sudoATN&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" height="160" alt="stats" />
-</div>
-
----
-
 <div align="center">
 
 **📫 Follow the builds** · YouTube & Instagram coming soon
