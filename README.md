@@ -1,28 +1,5 @@
-<img src="img/header.svg" alt="sudoATN" width="100%" />
-
-### About
-
-I build games and learning software with AI, from first idea to a working product.
-Vibe coding with Claude Code · Roblox (Luau) · web.
-
-### Projects
-
-| Project | Description | Status |
-|---|---|---|
-| **ATLAS Path** | Maths learning app for students, in English with Chinese support. Lessons, exercises, short videos. No account, no tracking. | Launching soon |
-| **Rampage Racers** | Racing game on Roblox. | Playable |
-| **War Game** | Base-building war game on Roblox with fully destructible environments. | In development |
-
-### Stack
-
-![Claude Code](https://img.shields.io/badge/Claude_Code-000000?style=flat-square)
-![Roblox Studio](https://img.shields.io/badge/Roblox_Studio-000000?style=flat-square&logo=roblox&logoColor=white)
-![Luau](https://img.shields.io/badge/Luau-000000?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-000000?style=flat-square&logo=html5&logoColor=white)
-![Python](https://img.shields.io/badge/Python-000000?style=flat-square&logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-000000?style=flat-square&logo=git&logoColor=white)
-
----
-
-<sub>Devlogs and updates on YouTube and Instagram — coming soon.</sub>
+<p align="center"><picture><source media="(max-width: 767px)" srcset="img/banniere-tel.webp"><img src="img/banniere.webp" width="97%" align="top" alt="sudoATN. Games and software, built with AI."></picture></p>
+<p align="center"><a href="https://github.com/sudoATN"><picture><source media="(max-width: 767px)" srcset="img/torchon-tel.webp"><img src="img/torchon.webp" width="97%" align="top" alt="Torchon. Windows, soon. Talk messy. Get a clean prompt."></picture></a></p>
+<p align="center"><a href="https://github.com/sudoATN/sudoATN/blob/main/war-game.md"><picture><source media="(max-width: 767px)" srcset="img/guerre-tel.webp"><img src="img/guerre.webp" width="48.5%" align="top" alt="War Game. Roblox, in the works. Every wall can fall."></picture></a><a href="https://www.roblox.com/games/77185945865225/Rampage-Racers"><picture><source media="(max-width: 767px)" srcset="img/rampage-tel.webp"><img src="img/rampage.webp" width="48.5%" align="top" alt="Rampage Racers. Play on Roblox. Build a car. Smash everything."></picture></a></p>
+<p align="center"><sub>End of line.</sub></p>
+<p align="center"><sub>Ice photo: Anastasiia Starikova, <a href="https://commons.wikimedia.org/wiki/File:%D0%9F%D1%83%D0%B7%D1%8B%D1%80%D0%B8_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0_%D0%B2_%D0%B1%D0%B0%D0%B9%D0%BA%D0%B0%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%BC_%D0%BB%D1%8C%D0%B4%D1%83.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Used for the planet and the Torchon ice theme.</sub></p>
