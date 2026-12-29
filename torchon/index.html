@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torchon. Talk messy. Get a clean prompt.</title>
+<meta name="description" content="A Windows app that turns rough, messy messages into clear prompts. The AI runs on your own computer. Coming soon.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';frame-src 'self';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#020307">
+<meta property="og:title" content="Torchon"><meta property="og:description" content="Talk messy. Get a clean prompt."><meta property="og:type" content="website"><meta property="og:image" content="https://sudoatn.github.io/sudoATN/torchon/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23a9defa' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M3 7c3-4 5 3 8 0s5-2 8 0M3 12h16M3 17h10'/%3E%3C/svg%3E">
+<link rel="preload" href="../commun/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../commun/site.css?v=28"><link rel="stylesheet" href="page.css?v=28">
+<script>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('langue')}catch{}l=l||navigator.language||'en';document.documentElement.dataset.l=/^fr/i.test(l)?'fr':'en'}</script>
+</head>
+<body>
+<a class="saut" href="#essai"><span class="en">Skip to the demo</span><span class="fr">Aller à la démo</span></a>
+<header class="haut"><a href="https://github.com/sudoATN">sudoATN</a><div class="langue" role="group" aria-label="Language" data-fr-label="Langue"><button data-langue="en" lang="en" aria-label="English">EN</button><button data-langue="fr" lang="fr" aria-label="Français">FR</button></div></header>
+
+<div class="scene" id="scene"><canvas aria-hidden="true"></canvas>
+  <div class="large">
+    <h1>Torchon</h1>
+    <p class="phrase"><span class="en">Talk messy. Get a clean prompt.</span><span class="fr">Parle en vrac. Récupère un prompt propre.</span></p>
+    <p class="quoi"><span class="en">A free Windows app. The AI runs on your own PC.</span><span class="fr">Une appli Windows gratuite. L’IA tourne sur ton PC.</span></p>
+    <p class="slogan" lang="en">Torchon is mogging your dogshit prompt</p>
+    <a class="ligne" href="#essai"><span class="en">See it work</span><span class="fr">Voir la démo</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span></a>
+  </div>
+</div>
+
+<main>
+<section id="essai" class="large">
+  <div class="essai">
+    <div class="cote">
+      <h2><span class="en">See it work.</span><span class="fr">Regarde-le faire.</span></h2>
+      <ol>
+        <li><h3><span class="en">Start with a messy message.</span><span class="fr">Pars d’un message en vrac.</span></h3>
+          <p><span class="en">This one is ready, typos and changes of mind included.</span><span class="fr">Celui-ci est prêt, avec ses fautes et ses changements d’avis.</span></p>
+          <button class="action" id="transformer"><span class="en">Transform</span><span class="fr">Transformer</span></button></li>
+        <li><h3><span class="en">Choose how far it goes.</span><span class="fr">Choisis jusqu’où il va.</span></h3>
+          <div class="niveaux" role="radiogroup" aria-label="Level" data-fr-label="Niveau">
+            <button role="radio" data-i="0"><b><span class="en">Clean</span><span class="fr">Propre</span></b><span class="en">Your message, well written.</span><span class="fr">Ton message, bien écrit.</span></button>
+            <button role="radio" data-i="1"><b><span class="en">Sharp</span><span class="fr">Carré</span></b><span class="en">Plus a line of advice, when it helps.</span><span class="fr">Un court conseil en plus, s’il aide.</span></button>
+            <button role="radio" data-i="2"><b>Masterclass</b><span class="en">Plus a few lines of advice, when they help.</span><span class="fr">Quelques phrases de conseil, si elles aident.</span></button>
+          </div></li>
+        <li><h3><span class="en">Add what you forgot.</span><span class="fr">Ajoute ce que tu as oublié.</span></h3>
+          <p><span class="en">Sharp and Masterclass can ask a few short questions. Skip any you like.</span><span class="fr">Carré et Masterclass peuvent poser quelques questions courtes. Tu peux les passer.</span></p>
+          <button class="action" id="repondre"><span class="en">Answer</span><span class="fr">Répondre</span></button></li>
+      </ol>
+    </div>
+    <div class="vitrine">
+      <iframe id="fenetre" title="Torchon, recorded demo" data-fr-title="Torchon, démonstration enregistrée" allow="clipboard-write"></iframe>
+      <div class="habits" role="radiogroup" aria-label="Look" data-fr-label="Apparence">
+        <button role="radio" data-i="2"><img src="habit_glace.webp" width="102" height="68" alt=""><span class="en">Ice</span><span class="fr">Glace</span></button>
+        <button role="radio" data-i="1"><img src="habit_emeraude.webp" width="102" height="68" alt=""><span class="en">Emerald</span><span class="fr">Émeraude</span></button>
+        <button role="radio" data-i="0"><img src="habit_sombre.webp" width="102" height="68" alt=""><span class="en">Dark</span><span class="fr">Sombre</span></button>
+      </div>
+      <p class="petit note"><span class="en">Recorded, not live AI. Real output: one try, nothing edited. Your answers are added live. The wait is shortened: on a laptop with 8 GB of memory, 42 seconds for the text, 86 for everything.</span><span class="fr">Enregistré, pas l’IA en direct. Vrai résultat, sans retouche, sur un message choisi parce qu’il est réussi. Tes réponses s’ajoutent en direct. L’attente est raccourcie : sur un portable de 8 Go de mémoire, 23 secondes pour le texte, 53 pour tout.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="comment"><div class="large">
+  <h2><span class="en">What happens to your message.</span><span class="fr">Ce qui arrive à ton message.</span></h2>
+  <div class="atelier" id="atelier">
+    <div class="marches" role="tablist" aria-orientation="vertical" aria-label="Steps" data-fr-label="Étapes">
+      <button role="tab" id="t0" aria-controls="feuille"><b><span class="en">It reads.</span><span class="fr">Il lit.</span></b><span class="en">It looks for changes of mind and keeps the last one. It notes numbers and “don’ts”.</span><span class="fr">Il repère les changements d’avis et garde le dernier. Il note les chiffres et les interdits.</span></button>
+      <button role="tab" id="t1" aria-controls="feuille"><b><span class="en">It writes.</span><span class="fr">Il écrit.</span></b><span class="en">An AI on your PC writes the message again, clearly.</span><span class="fr">Une IA, sur ton PC, réécrit ton message clairement.</span></button>
+      <button role="tab" id="t2" aria-controls="feuille"><b><span class="en">It checks.</span><span class="fr">Il vérifie.</span></b><span class="en">Ordinary code looks for each point of your message. If one seems lost, a grey note says so.</span><span class="fr">Du code ordinaire cherche chaque point de ton message. Si l’un semble perdu, une note grise le dit.</span></button>
+    </div>
+    <div class="feuille" id="feuille" role="tabpanel" tabindex="0" aria-labelledby="t0"></div>
+  </div>
+</div></section>
+
+<section class="large besoin">
+  <h2><span class="en">What it needs.</span><span class="fr">Ce qu’il lui faut.</span></h2>
+  <dl>
+    <div><dt>Windows 11</dt><dd><span class="en">An Intel or AMD processor. Python 3.12 and Git, both free.</span><span class="fr">Un processeur Intel ou AMD. Python 3.12 et Git, tous deux gratuits.</span></dd></div>
+    <div><dt><span class="en">8 GB of memory</span><span class="fr">8 Go de mémoire</span></dt><dd><span class="en">Built and tested on a laptop with exactly that.</span><span class="fr">Construit et testé sur un portable qui n’a que ça.</span></dd></div>
+    <div><dt><span class="en">A 7.8 GB download</span><span class="fr">7,8 Go à télécharger</span></dt><dd><span class="en">Once, mostly the AI itself. Allow about 13 GB of free space.</span><span class="fr">Une seule fois, surtout l’IA elle-même. Prévois environ 13 Go libres.</span></dd></div>
+    <div><dt><span class="en">Your PC, not a server</span><span class="fr">Ton PC, pas un serveur</span></dt><dd><span class="en">Your text is rewritten on your computer. No account.</span><span class="fr">Ton texte est réécrit sur ton ordinateur. Pas de compte.</span></dd></div>
+  </dl>
+  <p class="franc"><span class="en">Torchon can get things wrong. <span>Read the text before you send it.</span></span><span class="fr">Torchon peut se tromper. <span>Relis le texte avant de l’envoyer.</span></span></p>
+</section>
+
+<section class="fin"><div class="large">
+  <h2><span class="en">Free. Coming soon.</span><span class="fr">Gratuit. Bientôt.</span></h2>
+  <a class="ligne" href="https://github.com/sudoATN"><span class="en">Follow on GitHub</span><span class="fr">Suivre sur GitHub</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l8-8M6 5h7v7"/></svg></span></a>
+</div></section>
+</main>
+
+<footer class="large pied"><details><summary><span class="en">Credits</span><span class="fr">Crédits</span></summary>
+  <p><span class="en">Ice photo: Anastasiia Starikova,</span><span class="fr">Photo de glace : Anastasiia Starikova,</span> <a href="https://commons.wikimedia.org/wiki/File:Пузыри_воздуха_в_байкальском_льду.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span class="en">Cropped and colour graded, with a depth map made from it.</span><span class="fr">Recadrée, couleurs retouchées, avec une carte de profondeur faite à partir d’elle.</span></p>
+  <p><span class="en">Typeface: Inter,</span><span class="fr">Police : Inter,</span> <a href="../commun/OFL.txt">SIL Open Font License 1.1</a>.</p></details></footer>
+<script type="module" src="page.js?v=28"></script>
+</body>
+</html>

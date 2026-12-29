@@ -1,0 +1,45 @@
+/* propre a Torchon : la vitrine, l'atelier, les besoins */
+.scene{background:var(--noir) url(glace_photo.webp) 60% 45%/cover}.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--noir) 12%,rgba(2,3,7,.55)),linear-gradient(0deg,var(--noir),transparent 40%)}
+.essai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(32px,6vw,96px);align-items:start}
+.cote ol{list-style:none;padding:0;margin-top:clamp(28px,3.4vw,44px)}
+.cote li{padding:26px 0 28px;border-top:1px solid var(--trait)}.cote li p{margin-top:6px;color:var(--doux)}
+.action{margin-top:16px;padding:11px 24px;border-radius:13px;font-weight:550;font-size:16px;background:linear-gradient(180deg,rgba(150,205,235,.16),rgba(110,160,200,.07));box-shadow:inset 0 0 0 1px rgba(200,230,250,.24),inset 0 1px 0 rgba(255,255,255,.2);transition:box-shadow .25s,background .25s}
+.action:hover{background:linear-gradient(180deg,rgba(150,205,235,.26),rgba(110,160,200,.13));box-shadow:inset 0 0 0 1px rgba(225,243,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+#transformer{background:#e6f1f9;color:#05080f;box-shadow:none}#transformer:hover{background:#fff}
+.action:focus-visible{border-radius:13px}
+.niveaux{margin:12px -14px 0}.niveaux button{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline;width:100%;padding:11px 14px;border-radius:11px;color:var(--sourd);transition:background .25s,color .25s}
+.niveaux b{font-weight:550;color:var(--doux)}.niveaux button:hover{color:var(--doux)}.niveaux [aria-checked=true]{background:rgba(150,205,235,.09);color:var(--doux)}.niveaux [aria-checked=true] b{color:#fff}
+.vitrine{position:sticky;top:max(20px,calc(50vh - 370px))}
+#fenetre{display:block;width:100%;height:556px;border:0;background:transparent}
+.habits{display:flex;gap:12px;padding:2px 26px 0}.habits button{flex:1;font-size:15px;color:var(--sourd);display:grid;gap:8px}
+.habits img{display:block;width:100%;height:58px;object-fit:cover;border-radius:12px;filter:brightness(.55) saturate(.5);box-shadow:0 0 0 1px rgba(200,225,250,.12);transition:filter .3s,box-shadow .3s}
+.habits button:hover{color:#fff}.habits button:hover img{filter:none}.habits [aria-checked=true]{color:#fff}.habits [aria-checked=true] img{filter:none;box-shadow:0 0 0 2px var(--noir),0 0 0 3.5px rgba(233,247,255,.9)}
+.note{padding:20px 26px 0;font-size:14px}
+.atelier{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.marches button{display:block;width:100%;padding:20px 0 20px 22px;color:var(--sourd);position:relative;transition:color .3s}.marches b{display:block;font-size:22px;font-weight:550;letter-spacing:-.012em;color:var(--doux);margin-bottom:3px;transition:color .3s}
+.marches button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--trait)}.marches button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--froid);box-shadow:0 0 14px var(--froid);transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.marches [aria-selected=true]{color:var(--doux)}.marches [aria-selected=true] b{color:#fff}.marches [aria-selected=true]::after{transform:none}.marches button:hover b{color:#fff}
+.feuille{font-size:clamp(21px,2.35vw,31px);line-height:1.5;letter-spacing:-.017em;outline-offset:16px}
+.feuille p{animation:venir .7s cubic-bezier(.16,1,.3,1) both}@keyframes venir{from{opacity:0;transform:translateY(10px)}}
+.feuille del{color:#76829a}.feuille mark{color:#fff;text-shadow:0 0 22px rgba(140,212,250,.55)}
+.feuille .brut,.feuille .pale{color:#8d9ab1}.feuille .dit{margin-top:1.4em;font-size:16px;line-height:1.55;letter-spacing:0;color:var(--doux)}
+.besoin dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,60px)}.besoin dl div{padding:26px 0;border-top:1px solid var(--trait)}
+dt{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.022em;font-weight:500;line-height:1.25}dd{margin:6px 0 0;color:var(--sourd)}
+.franc{margin-top:clamp(40px,4.4vw,60px);font-size:clamp(20px,1.8vw,24px);line-height:1.4;letter-spacing:-.012em}.franc span span{color:var(--sourd)}
+.besoin{position:relative;z-index:1}.fin{position:relative;isolation:isolate;padding-bottom:clamp(64px,7vw,96px)}
+.fin::before{content:"";position:absolute;inset:calc(var(--entre)*-.22) 0 0;z-index:-1;background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_photo.webp) 60% 72%/cover;-webkit-mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px));mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px))}
+/* ---------- un peu de vie. L'etat final est ecrit dans les regles de base ; les animations ne font que partir d'avant. Sans animation, tout est la ---------- */
+.feuille mark,.feuille del{text-decoration:none;background:linear-gradient(var(--froid),var(--froid)) 0 100%/100% 1.5px no-repeat;padding-bottom:.1em}
+.feuille del{background:linear-gradient(#8b98b0,#8b98b0) 0 56%/100% 1.5px no-repeat;padding:0}
+.feuille mark{animation:allumer .65s calc(var(--i)*.34s + .55s) cubic-bezier(.16,1,.3,1) both}.feuille del{animation:rayer .6s calc(var(--i)*.34s + .55s) cubic-bezier(.16,1,.3,1) both}
+.feuille .mot{animation:poser .32s calc(var(--i)*42ms + .15s) both}
+.feuille .dit{animation-delay:calc(var(--n)*.34s + .75s)}
+@keyframes allumer{from{color:#8d9ab1;text-shadow:none;background-size:0 1.5px}}@keyframes rayer{from{color:#8d9ab1;background-size:0 1.5px}}@keyframes poser{from{opacity:0}}
+.feuille:not(.vue) *{animation-play-state:paused}
+/* les besoins : la lumiere de la ligne du haut passe une fois, puis revient sous la souris ou le doigt */
+.besoin dl div{position:relative;clip-path:inset(-24px 0 0 0)}
+.besoin dl div::before{content:"";position:absolute;left:0;right:0;top:-13px;height:25px;pointer-events:none;opacity:0;transform:translateX(-100%);background:radial-gradient(circle at calc(100% - 13px) 50%,#fff 0 2.6px,rgba(169,222,250,.6) 3.4px,rgba(169,222,250,.16) 7px,transparent 12.5px),linear-gradient(90deg,transparent,rgba(169,222,250,.32) 30%,var(--froid)) 0 50%/calc(100% - 13px) 1.5px no-repeat;transition:transform 0s .45s,opacity .45s}
+.besoin dl dd{transition:color .35s}.besoin dl div.touche::before{opacity:1;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .15s}.besoin dl div.touche dd{color:var(--encre)}
+.besoin dl div.vue:not(.passe)::before{animation:passer 1.5s calc(var(--i)*.16s) cubic-bezier(.3,.7,.2,1) backwards}@keyframes passer{0%{opacity:1;transform:translateX(-100%)}70%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(max-width:940px){.essai{display:flex;flex-direction:column;align-items:stretch}.cote,.cote ol{display:contents}.cote h2{order:0}.vitrine{order:1;position:static;width:100%;max-width:540px;margin-inline:auto}.cote li{order:2}.cote h2+ol{margin:0}.essai{gap:0}.vitrine{margin-block:28px 40px}.atelier{display:flex;flex-direction:column;gap:16px}.atelier .feuille{order:-1;width:100%;}.marches{width:100%}.marches button{padding-block:13px}.marches button>span{display:none}.marches [aria-selected=true]>span{display:block}}
+@media(max-width:600px){body{font-size:17px}#fenetre{width:calc(100% + 2*var(--bord) - 12px);margin-inline:calc(6px - var(--bord));height:548px}.habits,.note{padding-inline:0}.habits{padding-top:16px}.niveaux button{grid-template-columns:1fr;gap:1px}.besoin dl{grid-template-columns:1fr}.ligne{gap:14px;font-size:13px}}
