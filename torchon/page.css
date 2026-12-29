@@ -28,6 +28,9 @@ dt{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.022em;font-weight:500;line-
 .franc{margin-top:clamp(40px,4.4vw,60px);font-size:clamp(20px,1.8vw,24px);line-height:1.4;letter-spacing:-.012em}.franc span span{color:var(--sourd)}
 .besoin{position:relative;z-index:1}.fin{position:relative;isolation:isolate;padding-bottom:clamp(64px,7vw,96px)}
 .fin::before{content:"";position:absolute;inset:calc(var(--entre)*-.22) 0 0;z-index:-1;background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_photo.webp) 60% 72%/cover;-webkit-mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px));mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px))}
+/* grand ecran : la meme photo en 4K, posee sur la legere, qui reste dessous pendant le chargement. L'ouverture n'en a besoin que sans sa version animee */
+.nette .scene:not(.vive){background-image:url(glace_4k.webp),url(glace_photo.webp)}.nette .fin::before{background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_4k.webp) 60% 72%/cover,url(glace_photo.webp) 60% 72%/cover}
+@media(scripting:none) and (min-width:1100px){.scene{background-image:url(glace_4k.webp),url(glace_photo.webp)}}
 /* ---------- un peu de vie. L'etat final est ecrit dans les regles de base ; les animations ne font que partir d'avant. Sans animation, tout est la ---------- */
 .feuille mark,.feuille del{text-decoration:none;background:linear-gradient(var(--froid),var(--froid)) 0 100%/100% 1.5px no-repeat;padding-bottom:.1em}
 .feuille del{background:linear-gradient(#8b98b0,#8b98b0) 0 56%/100% 1.5px no-repeat;padding:0}

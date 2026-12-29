@@ -1,4 +1,4 @@
-import { calme, langues, langue, quandLangue, glace, etapes } from '../commun/site.js?v=23';
+import { calme, langues, langue, quandLangue, glace, etapes } from '../commun/site.js?v=40';
 const $ = i => document.getElementById(i), cadre = $('fenetre'), N = [...document.querySelectorAll('.niveaux button')], H = [...document.querySelectorAll('.habits button')];
 /* ---------- la vraie fenetre, dans son cadre ---------- */
 let habit = 2, etat = {}, attend = null, neuve = true;   // habit : l'apparence choisie ici ou dans la fenetre
@@ -49,4 +49,4 @@ const arrive = new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecti
 let parlee = '';      // la langue de la fenetre : l'attribut src, lui, garde la premiere adresse
 quandLangue(l => { document.title = l === 'fr' ? 'Torchon. Parle en vrac. Récupère un prompt propre.' : 'Torchon. Talk messy. Get a clean prompt.'; cadre.title = l === 'fr' ? cadre.dataset.frTitle : 'Torchon, recorded demo'; attend = null; neuve = true; const u = `fenetre.html?lang=${l}&habit=${habit}`; if (l !== parlee) { cadre.getAttribute('src') ? cadre.contentWindow.location.replace(u) : cadre.src = u; parlee = l } montrer(marche); caler() });
 etapes($('atelier'), montrer); cocher(N, 0); cocher(H, 2); langues();
-glace($('scene'), 'glace_photo.webp', 'glace_profondeur.webp').catch(e => console.warn('glace :', e.message));
+glace($('scene'), 'glace_photo.webp', 'glace_profondeur.webp', 'glace_4k.webp').catch(e => console.warn('glace :', e.message));
