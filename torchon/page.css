@@ -3,11 +3,12 @@
 .essai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(32px,6vw,96px);align-items:start}
 .cote ol{list-style:none;padding:0;margin-top:clamp(28px,3.4vw,44px)}
 .cote li{padding:26px 0 28px;border-top:1px solid var(--trait)}.cote li p{margin-top:6px;color:var(--doux)}
-.action{margin-top:16px;padding:11px 24px;border-radius:13px;font-weight:550;font-size:16px;background:linear-gradient(180deg,rgba(150,205,235,.16),rgba(110,160,200,.07));box-shadow:inset 0 0 0 1px rgba(200,230,250,.24),inset 0 1px 0 rgba(255,255,255,.2);transition:box-shadow .25s,background .25s}
-.action:hover{background:linear-gradient(180deg,rgba(150,205,235,.26),rgba(110,160,200,.13));box-shadow:inset 0 0 0 1px rgba(225,243,255,.6),inset 0 1px 0 rgba(255,255,255,.3)}
-#transformer{background:#e6f1f9;color:#05080f;box-shadow:none}#transformer:hover{background:#fff}
+.action{position:relative;isolation:isolate;margin-top:16px;padding:11px 24px;border-radius:13px;font-weight:550;font-size:16px;background:linear-gradient(180deg,rgba(150,205,235,.16),rgba(110,160,200,.07));box-shadow:inset 0 0 0 1px rgba(200,230,250,.24),inset 0 1px 0 rgba(255,255,255,.2)}
+/* la lumiere du survol est posee par-dessus et ne change que de transparence : un degrade, lui, ne sait pas s'animer */
+.action::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(150,205,235,.12),rgba(110,160,200,.065));box-shadow:inset 0 0 0 1px rgba(232,247,255,.47),inset 0 1px 0 rgba(255,255,255,.13);opacity:0;transition:opacity .3s}.action:hover::before{opacity:1}
+#transformer{background:#e6f1f9;color:#05080f;box-shadow:none}#transformer::before{background:#fff;box-shadow:none}
 .action:focus-visible{border-radius:13px}
-.niveaux{margin:12px -14px 0}.niveaux button{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline;width:100%;padding:11px 14px;border-radius:11px;color:var(--sourd);transition:background .25s,color .25s}
+.niveaux{margin:12px -14px 0}.niveaux button{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline;width:100%;padding:11px 14px;border-radius:11px;color:var(--sourd);transition:background .3s,color .3s}
 .niveaux b{font-weight:550;color:var(--doux)}.niveaux button:hover{color:var(--doux)}.niveaux [aria-checked=true]{background:rgba(150,205,235,.09);color:var(--doux)}.niveaux [aria-checked=true] b{color:#fff}
 .vitrine{position:sticky;top:max(20px,calc(50vh - 370px))}
 #fenetre{display:block;width:100%;height:556px;border:0;background:transparent}
@@ -17,24 +18,57 @@
 .note{padding:20px 26px 0;font-size:14px}
 .atelier{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px);align-items:start}
 .marches button{display:block;width:100%;padding:20px 0 20px 22px;color:var(--sourd);position:relative;transition:color .3s}.marches b{display:block;font-size:22px;font-weight:550;letter-spacing:-.012em;color:var(--doux);margin-bottom:3px;transition:color .3s}
-.marches button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--trait)}.marches button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--froid);box-shadow:0 0 14px var(--froid);transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.marches button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--trait)}.marches button::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--froid);box-shadow:0 0 14px var(--froid);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--courbe)}
 .marches [aria-selected=true]{color:var(--doux)}.marches [aria-selected=true] b{color:#fff}.marches [aria-selected=true]::after{transform:none}.marches button:hover b{color:#fff}
 .feuille{font-size:clamp(21px,2.35vw,31px);line-height:1.5;letter-spacing:-.017em;outline-offset:16px}
-.feuille p{animation:venir .7s cubic-bezier(.16,1,.3,1) both}@keyframes venir{from{opacity:0;transform:translateY(10px)}}
+.feuille p{animation:venir .7s var(--courbe) both}@keyframes venir{from{opacity:0;transform:translateY(10px)}}
 .feuille del{color:#76829a}.feuille mark{color:#fff;text-shadow:0 0 22px rgba(140,212,250,.55)}
 .feuille .brut,.feuille .pale{color:#8d9ab1}.feuille .dit{margin-top:1.4em;font-size:16px;line-height:1.55;letter-spacing:0;color:var(--doux)}
 .besoin dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,60px)}.besoin dl div{padding:26px 0;border-top:1px solid var(--trait)}
-dt{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.022em;font-weight:500;line-height:1.25}dd{margin:6px 0 0;color:var(--sourd)}
-.franc{margin-top:clamp(40px,4.4vw,60px);font-size:clamp(20px,1.8vw,24px);line-height:1.4;letter-spacing:-.012em}.franc span span{color:var(--sourd)}
+dt{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.022em;font-weight:500;line-height:1.25}dd{text-wrap:pretty;margin:6px 0 0;color:var(--sourd)}
+.franc{margin-top:clamp(40px,4.4vw,60px);font-size:clamp(20px,1.8vw,24px);line-height:1.4;letter-spacing:-.012em}.franc span span{color:var(--sourd)}.franc{max-width:44em;text-wrap:pretty}
 .besoin{position:relative;z-index:1}.fin{position:relative;isolation:isolate;padding-bottom:clamp(64px,7vw,96px)}
 .fin::before{content:"";position:absolute;inset:calc(var(--entre)*-.22) 0 0;z-index:-1;background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_photo.webp) 60% 72%/cover;-webkit-mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px));mask:linear-gradient(transparent 2px,#000 4%,#000 96%,transparent calc(100% - 2px))}
 /* grand ecran : la meme photo en 4K, posee sur la legere, qui reste dessous pendant le chargement. L'ouverture n'en a besoin que sans sa version animee */
-.nette .scene:not(.vive){background-image:url(glace_4k.webp),url(glace_photo.webp)}.nette .fin::before{background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_4k.webp) 60% 72%/cover,url(glace_photo.webp) 60% 72%/cover}
+.js .scene:not(.fixe){background-image:none}.nette .scene.fixe{background-image:url(glace_4k.webp),url(glace_photo.webp)}.bas .fin::before{background:linear-gradient(90deg,var(--noir) 6%,rgba(2,3,7,.42)),linear-gradient(0deg,var(--noir),transparent 34%,transparent 52%,var(--noir) 96%),url(glace_bas.webp) 60% 72%/cover}
 @media(scripting:none) and (min-width:1100px){.scene{background-image:url(glace_4k.webp),url(glace_photo.webp)}}
+/* le coup de chiffon (2,9 s au plus, attente comprise) : deux glissements opposes, le cadre avance et le texte ne bouge pas. Sans la classe essuie, il ne reste que la phrase propre */
+.phrase>span{position:relative;display:flow-root;width:fit-content}.net,.net>span,.vrac>span{display:block}.vrac,.fil{display:none}
+.essuie .net,.essuie .vrac{overflow:hidden;padding-block:.15em;margin-block:-.15em}.essuie .net{transform:translateX(-100%)}.essuie .net>span{transform:translateX(100%)}
+.essuie .vrac{display:block;position:absolute;inset:0;color:#a3afc4;user-select:none}
+.essuie .fil{display:block;position:absolute;inset:-.12em 0;opacity:0;pointer-events:none}.fil::before{content:"";position:absolute;left:-.75px;top:0;bottom:0;width:1.5px;border-radius:2px;background:linear-gradient(transparent,var(--froid) 22%,var(--froid) 78%,transparent)}.fil::after{content:"";position:absolute;left:-3.5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--froid),0 0 30px 8px rgba(169,222,250,.5)}
+.va .net,.va .net>span,.va .vrac,.va .vrac>span,.va .fil{animation:1.5s .4s cubic-bezier(.5,.08,.25,1) both}.va .net{animation-name:de-gauche}.va .net>span{animation-name:de-droite}.va .vrac{animation-name:a-droite}.va .vrac>span{animation-name:a-gauche}.va .fil{animation-name:fil}
+@keyframes de-gauche{from{transform:translateX(-100%)}to{transform:none}}@keyframes de-droite{from{transform:translateX(100%)}to{transform:none}}@keyframes a-droite{from{transform:none}to{transform:translateX(100%)}}@keyframes a-gauche{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes fil{0%{transform:none;opacity:0}10%,86%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+.nom{max-width:46ch;text-wrap:balance;margin-top:clamp(18px,2vw,26px);font-size:17px;color:var(--doux)}.nom+.nom{margin-top:14px;color:var(--sourd)}
+/* casse-le : la ligne est le score. Une lumiere la ou la faute est vue, un trou la ou elle passe */
+.casse :is(.promesse,.verdict p,.petit){text-wrap:pretty}.casse .promesse{color:var(--doux);margin-bottom:0;max-width:36em}.casse .texte,.casse .score,.casse .verdict{max-width:900px}
+.casse .texte{margin-top:clamp(36px,5vw,60px);font-size:clamp(21px,2.35vw,31px);line-height:1.5;letter-spacing:-.017em;color:#8d9ab1}
+.texte [role=button]{color:#d3dcea;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;--t:.45;background:linear-gradient(rgba(169,222,250,var(--t)),rgba(169,222,250,var(--t))) 0 100%/100% 1.5px no-repeat;padding-bottom:.1em;transition:color .3s}
+.texte [role=button]:is(:hover,:focus-visible,[aria-pressed=true]){--t:1;color:#fff}
+.texte ins,.texte del{text-decoration:none;animation:poser .16s both}.texte ins{text-shadow:0 0 22px rgba(140,212,250,.55)}.texte del{color:#76829a;background:linear-gradient(#8b98b0,#8b98b0) 0 56%/100% 1.5px no-repeat}
+.score{position:relative;height:1.5px;margin-top:clamp(34px,4vw,48px);border-radius:2px;background:linear-gradient(90deg,transparent,rgba(169,222,250,.3) 12%,rgba(169,222,250,.3) 88%,transparent)}
+.score i{position:absolute;top:50%;left:calc((var(--r) + .5)/6*100%);width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#51627a;box-shadow:0 0 0 5px var(--noir)}.score i:nth-child(2){--r:1}.score i:nth-child(3){--r:2}.score i:nth-child(4){--r:3}.score i:nth-child(5){--r:4}.score i:nth-child(6){--r:5}.score i:first-child{--r:0}
+.score .vu{background:#fff;box-shadow:0 0 8px 2px var(--froid),0 0 30px 8px rgba(169,222,250,.5)}.score .rate{width:13px;height:13px;margin:-6.5px;background:var(--noir);box-shadow:inset 0 0 0 1px rgba(170,205,235,.42)}
+.score span{position:absolute;inset:0;opacity:0}.score span::before{content:"";position:absolute;left:-3.5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--froid),0 0 30px 8px rgba(169,222,250,.5)}
+.verdict{margin-top:clamp(26px,2.8vw,34px)}.verdict p{animation:venir .5s var(--courbe) both}.verdict .vu,.verdict .rate{position:relative;padding-left:26px;color:var(--encre)}.verdict .rate{color:var(--doux)}.verdict .bilan{margin-top:8px;padding-left:26px;color:#fff;animation-delay:.5s}
+.verdict :is(.vu,.rate)::before{content:"";position:absolute;left:1px;top:.775em;width:7px;height:7px;margin-top:-3.5px;border-radius:50%}.verdict .vu::before{background:#fff;box-shadow:0 0 8px 2px var(--froid)}.verdict .rate::before{left:-1px;width:11px;height:11px;margin-top:-5.5px;box-shadow:inset 0 0 0 1px rgba(170,205,235,.5)}
+.casse .petit{max-width:760px;margin-top:clamp(26px,2.8vw,34px)}
+/* ---------- installer (n'est dans la page qu'a la sortie) : a gauche quoi faire, a droite la ligne a coller ---------- */
+.installer{position:relative;z-index:1}.promesse{margin:clamp(18px,2.4vw,28px) 0 10px;font-size:clamp(20px,1.8vw,24px);line-height:1.4;letter-spacing:-.012em}
+.installer ol{list-style:none;padding:0;margin-top:clamp(36px,5vw,60px);counter-reset:pas}.installer li{counter-increment:pas;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px clamp(32px,6vw,96px);padding:34px 0 40px;border-top:1px solid var(--trait)}
+.installer h3::before{content:counter(pas);display:inline-block;width:1.5em;color:var(--sourd);font-weight:400}.installer li p{color:var(--doux)}.installer h3+p{margin-top:8px}
+.installer li .petit{margin-top:14px;color:var(--sourd)}.installer .avec{margin-bottom:12px}.installer .cmd+.avec{margin-top:26px}
+.cmd{display:flex;align-items:center;gap:16px;padding:10px 10px 10px 20px;border-radius:16px;background:rgba(150,205,235,.06);box-shadow:inset 0 0 0 1px var(--trait)}
+.cmd code{flex:1;min-width:0;font:350 14px/1.7 "Cascadia Mono",Consolas,monospace;color:#dfe8f5;overflow-wrap:anywhere}.cmd code span{white-space:nowrap}
+.cmd .action{flex:none;margin:0;display:inline-grid;text-align:center}.copier>span{grid-area:1/1;transition:opacity .3s,visibility .3s}.copier>.oui,.copier>.bis,.copier.fait>.non,.copier.refus>.non{opacity:0;visibility:hidden}.copier.fait>.oui,.copier.refus>.bis{opacity:1;visibility:visible}
+.installer details{margin-top:8px;font-size:15px;color:var(--sourd)}.installer summary{cursor:pointer;width:max-content;max-width:100%;padding:8px 0}.installer summary:hover{color:#fff}.installer details p{padding-bottom:8px}
+/* la longue attente : le trait de lumiere de la page, qui va jusqu'au bout */
+.attente{position:relative;height:1.5px;margin:15px 3px 24px 0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(169,222,250,.32) 30%,var(--froid))}.attente::after{content:"";position:absolute;right:-3px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--froid),0 0 30px 8px rgba(169,222,250,.5)}
 /* ---------- un peu de vie. L'etat final est ecrit dans les regles de base ; les animations ne font que partir d'avant. Sans animation, tout est la ---------- */
 .feuille mark,.feuille del{text-decoration:none;background:linear-gradient(var(--froid),var(--froid)) 0 100%/100% 1.5px no-repeat;padding-bottom:.1em}
 .feuille del{background:linear-gradient(#8b98b0,#8b98b0) 0 56%/100% 1.5px no-repeat;padding:0}
-.feuille mark{animation:allumer .65s calc(var(--i)*.34s + .55s) cubic-bezier(.16,1,.3,1) both}.feuille del{animation:rayer .6s calc(var(--i)*.34s + .55s) cubic-bezier(.16,1,.3,1) both}
+.feuille mark{animation:allumer .65s calc(var(--i)*.34s + .55s) var(--courbe) both}.feuille del{animation:rayer .6s calc(var(--i)*.34s + .55s) var(--courbe) both}
 .feuille .mot{animation:poser .32s calc(var(--i)*42ms + .15s) both}
 .feuille .dit{animation-delay:calc(var(--n)*.34s + .75s)}
 @keyframes allumer{from{color:#8d9ab1;text-shadow:none;background-size:0 1.5px}}@keyframes rayer{from{color:#8d9ab1;background-size:0 1.5px}}@keyframes poser{from{opacity:0}}
@@ -42,7 +76,7 @@ dt{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.022em;font-weight:500;line-
 /* les besoins : la lumiere de la ligne du haut passe une fois, puis revient sous la souris ou le doigt */
 .besoin dl div{position:relative;clip-path:inset(-24px 0 0 0)}
 .besoin dl div::before{content:"";position:absolute;left:0;right:0;top:-13px;height:25px;pointer-events:none;opacity:0;transform:translateX(-100%);background:radial-gradient(circle at calc(100% - 13px) 50%,#fff 0 2.6px,rgba(169,222,250,.6) 3.4px,rgba(169,222,250,.16) 7px,transparent 12.5px),linear-gradient(90deg,transparent,rgba(169,222,250,.32) 30%,var(--froid)) 0 50%/calc(100% - 13px) 1.5px no-repeat;transition:transform 0s .45s,opacity .45s}
-.besoin dl dd{transition:color .35s}.besoin dl div.touche::before{opacity:1;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .15s}.besoin dl div.touche dd{color:var(--encre)}
-.besoin dl div.vue:not(.passe)::before{animation:passer 1.5s calc(var(--i)*.16s) cubic-bezier(.3,.7,.2,1) backwards}@keyframes passer{0%{opacity:1;transform:translateX(-100%)}70%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@media(max-width:940px){.essai{display:flex;flex-direction:column;align-items:stretch}.cote,.cote ol{display:contents}.cote h2{order:0}.vitrine{order:1;position:static;width:100%;max-width:540px;margin-inline:auto}.cote li{order:2}.cote h2+ol{margin:0}.essai{gap:0}.vitrine{margin-block:28px 40px}.atelier{display:flex;flex-direction:column;gap:16px}.atelier .feuille{order:-1;width:100%;}.marches{width:100%}.marches button{padding-block:13px}.marches button>span{display:none}.marches [aria-selected=true]>span{display:block}}
-@media(max-width:600px){body{font-size:17px}#fenetre{width:calc(100% + 2*var(--bord) - 12px);margin-inline:calc(6px - var(--bord));height:548px}.habits,.note{padding-inline:0}.habits{padding-top:16px}.niveaux button{grid-template-columns:1fr;gap:1px}.besoin dl{grid-template-columns:1fr}.ligne{gap:14px;font-size:13px}}
+.besoin dl dd{transition:color .3s}.besoin dl div.touche::before{opacity:1;transform:none;transition:transform .8s var(--courbe),opacity .15s}.besoin dl div.touche dd{color:var(--encre)}
+.besoin dl div.vue:not(.passe)::before{animation:passer 1.5s calc(var(--i)*.16s) var(--courbe) backwards}@keyframes passer{0%{opacity:1;transform:translateX(-100%)}70%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(max-width:940px){.installer li{grid-template-columns:minmax(0,1fr)}.essai{display:flex;flex-direction:column;align-items:stretch}.cote,.cote ol{display:contents}.cote h2{order:0}.vitrine{order:1;position:static;width:100%;max-width:540px;margin-inline:auto}.cote li{order:2}.cote h2+ol{margin:0}.essai{gap:0}.vitrine{margin-block:28px 40px}.atelier{display:flex;flex-direction:column;gap:16px}.atelier .feuille{order:-1;width:100%;}.marches{width:100%}.marches button{padding-block:13px}.marches button>span{display:none}.marches [aria-selected=true]>span{display:block}}
+@media(max-width:600px){.fin::before{opacity:.5}.casse .texte{line-height:1.9}.cmd{flex-direction:column;align-items:stretch;padding:16px 14px 14px}body{font-size:17px}#fenetre{width:calc(100% + 2*var(--bord) - 12px);margin-inline:calc(6px - var(--bord));height:548px}.habits,.note{padding-inline:0}.habits{padding-top:16px}.niveaux button{grid-template-columns:1fr;gap:1px}.besoin dl{grid-template-columns:1fr}.ligne{gap:14px;font-size:13px}}

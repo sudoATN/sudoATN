@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sortie="beta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Torchon. Talk messy. Get a clean prompt.</title>
-<meta name="description" content="A Windows app that turns rough, messy messages into clear prompts. The AI runs on your own computer. Coming soon.">
+<meta name="description" content="A free Windows 11 app that turns your messy messages into clear prompts. The AI runs on your own PC.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';frame-src 'self';base-uri 'none';form-action 'none'">
 <meta name="theme-color" content="#020307">
-<meta property="og:title" content="Torchon"><meta property="og:description" content="Talk messy. Get a clean prompt."><meta property="og:type" content="website"><meta property="og:image" content="https://sudoatn.github.io/sudoATN/torchon/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Torchon"><meta property="og:description" content="Talk messy. Get a clean prompt."><meta property="og:type" content="website"><meta property="og:image" content="https://sudoatn.github.io/sudoATN/torchon/partage.jpg"><meta property="og:url" content="https://sudoatn.github.io/sudoATN/torchon/"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Torchon. Talk messy. Get a clean prompt. Free for Windows 11."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23a9defa' stroke-width='2.3' stroke-linecap='round'%3E%3Cpath d='M3 7c3-4 5 3 8 0s5-2 8 0M3 12h16M3 17h10'/%3E%3C/svg%3E">
 <link rel="preload" href="../commun/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../commun/site.css?v=40"><link rel="stylesheet" href="page.css?v=40">
-<script>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('langue')}catch{}l=l||navigator.language||'en';document.documentElement.dataset.l=/^fr/i.test(l)?'fr':'en'}</script>
+<link rel="preload" href="glace_photo.webp" as="fetch" type="image/webp" crossorigin>
+<link rel="stylesheet" href="../commun/site.css?v=91"><link rel="stylesheet" href="page.css?v=91">
+<script>{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('langue')}catch{}l=l||navigator.language||'en';document.documentElement.dataset.l=/^fr/i.test(l)?'fr':'en';document.documentElement.classList.add('js');setTimeout(()=>{if(!document.querySelector('.scene.vive'))document.documentElement.classList.remove('js')},900)}   /* la glace tarde : la photo simple se montre en attendant, jamais de noir */
+/* le coup de chiffon : la phrase brouillonne est la des la premiere image, puis un trait l'essuie, une seule fois, quand la glace apparait (ou apres 1 s sans elle). requestAnimationFrame dort dans un onglet cache : le geste attend qu'on regarde. Sans script, sans animation ou avec un lien vers la demo : la phrase propre, tout de suite */
+{const R=document.documentElement;if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let d;R.classList.add('essuie');const v=n=>{d??=n;n-d>1000||document.querySelector('.scene:is(.vive,.fixe)')?R.classList.add('va'):requestAnimationFrame(v)};requestAnimationFrame(v);addEventListener('animationend',e=>{if(e.animationName==='fil')R.classList.remove('essuie','va')})}}</script>
 </head>
 <body>
 <a class="saut" href="#essai"><span class="en">Skip to the demo</span><span class="fr">Aller à la démo</span></a>
@@ -20,10 +23,10 @@
 <div class="scene" id="scene"><canvas aria-hidden="true"></canvas>
   <div class="large">
     <h1>Torchon</h1>
-    <p class="phrase"><span class="en">Talk messy. Get a clean prompt.</span><span class="fr">Parle en vrac. Récupère un prompt propre.</span></p>
-    <p class="quoi"><span class="en">A free Windows app. The AI runs on your own PC.</span><span class="fr">Une appli Windows gratuite. L’IA tourne sur ton PC.</span></p>
+    <p class="phrase"><span class="en"><span class="net"><span>Talk messy. Get a clean prompt.</span></span><span class="vrac" aria-hidden="true"><span>talk mesy n get a claen promt</span></span><i class="fil" aria-hidden="true"></i></span><span class="fr"><span class="net"><span>Parle en vrac. Récupère un prompt propre.</span></span><span class="vrac" aria-hidden="true"><span>parle en vrac recup un promt propre</span></span><i class="fil" aria-hidden="true"></i></span></p>
+    <p class="quoi"><span class="en">A free Windows app. The AI stays home, on your PC.</span><span class="fr">Une appli Windows gratuite. L’IA tourne chez toi, sur ton PC.</span></p>
     <p class="slogan" lang="en">Torchon is mogging your dogshit prompt</p>
-    <a class="ligne" href="#essai"><span class="en">See it work</span><span class="fr">Voir la démo</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span></a>
+    <a class="ligne" href="#essai"><span class="en">Show me</span><span class="fr">Montre-moi</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v12M4 10l5 5 5-5"/></svg></span></a>
   </div>
 </div>
 
@@ -31,19 +34,19 @@
 <section id="essai" class="large">
   <div class="essai">
     <div class="cote">
-      <h2><span class="en">See it work.</span><span class="fr">Regarde-le faire.</span></h2>
+      <h2><span class="en">Go on, try it.</span><span class="fr"><span style="white-space:nowrap">Vas-y,</span> essaie.</span></h2>
       <ol>
-        <li><h3><span class="en">Start with a messy message.</span><span class="fr">Pars d’un message en vrac.</span></h3>
-          <p><span class="en">This one is ready, typos and changes of mind included.</span><span class="fr">Celui-ci est prêt, avec ses fautes et ses changements d’avis.</span></p>
+        <li><h3><span class="en">Start with a mess.</span><span class="fr">Prends un message en vrac.</span></h3>
+          <p><span class="en">This one’s ready to go, typos and second thoughts included.</span><span class="fr">Celui-là est déjà écrit, fautes et changements d’avis compris.</span></p>
           <button class="action" id="transformer"><span class="en">Transform</span><span class="fr">Transformer</span></button></li>
-        <li><h3><span class="en">Choose how far it goes.</span><span class="fr">Choisis jusqu’où il va.</span></h3>
+        <li><h3><span class="en">Pick how far it goes.</span><span class="fr">Dis-lui jusqu’où aller.</span></h3>
           <div class="niveaux" role="radiogroup" aria-label="Level" data-fr-label="Niveau">
-            <button role="radio" data-i="0"><b><span class="en">Clean</span><span class="fr">Propre</span></b><span class="en">Your message, well written.</span><span class="fr">Ton message, bien écrit.</span></button>
-            <button role="radio" data-i="1"><b><span class="en">Sharp</span><span class="fr">Carré</span></b><span class="en">Plus a line of advice, when it helps.</span><span class="fr">Un court conseil en plus, s’il aide.</span></button>
-            <button role="radio" data-i="2"><b>Masterclass</b><span class="en">Plus a few lines of advice, when they help.</span><span class="fr">Quelques phrases de conseil, si elles aident.</span></button>
+            <button role="radio" data-i="0"><b><span class="en">Clean</span><span class="fr">Propre</span></b><span class="en">Your message, minus the mess.</span><span class="fr">Ton message, bien écrit.</span></button>
+            <button role="radio" data-i="1"><b><span class="en">Sharp</span><span class="fr">Carré</span></b><span class="en">And a line of advice, when it helps.</span><span class="fr">Avec un petit conseil, s’il aide.</span></button>
+            <button role="radio" data-i="2"><b>Masterclass</b><span class="en">And a few lines of advice, when they help.</span><span class="fr">Avec quelques phrases de conseil, si elles aident.</span></button>
           </div></li>
-        <li><h3><span class="en">Add what you forgot.</span><span class="fr">Ajoute ce que tu as oublié.</span></h3>
-          <p><span class="en">Sharp and Masterclass can ask a few short questions. Skip any you like.</span><span class="fr">Carré et Masterclass peuvent poser quelques questions courtes. Tu peux les passer.</span></p>
+        <li><h3><span class="en">Fill in what you forgot.</span><span class="fr">Rajoute ce que tu as oublié.</span></h3>
+          <p><span class="en">Sharp and Masterclass can ask you up to three short questions. Not in the mood? Skip them.</span><span class="fr">Carré et Masterclass peuvent te poser jusqu’à trois questions courtes. Pas envie ? Passe.</span></p>
           <button class="action" id="repondre"><span class="en">Answer</span><span class="fr">Répondre</span></button></li>
       </ol>
     </div>
@@ -54,43 +57,55 @@
         <button role="radio" data-i="1"><img src="habit_emeraude.webp" width="102" height="68" alt=""><span class="en">Emerald</span><span class="fr">Émeraude</span></button>
         <button role="radio" data-i="0"><img src="habit_sombre.webp" width="102" height="68" alt=""><span class="en">Dark</span><span class="fr">Sombre</span></button>
       </div>
-      <p class="petit note"><span class="en">Recorded, not live AI. Real output: one try, nothing edited. Your answers are added live. The wait is shortened: on a laptop with 8 GB of memory, 42 seconds for the text, 86 for everything.</span><span class="fr">Enregistré, pas l’IA en direct. Vrai résultat, sans retouche, sur un message choisi parce qu’il est réussi. Tes réponses s’ajoutent en direct. L’attente est raccourcie : sur un portable de 8 Go de mémoire, 23 secondes pour le texte, 53 pour tout.</span></p>
+      <p class="petit note"><span class="en">This is a recording, not live AI. The output is real and unedited, on a message chosen because it turned out well. Only your answers are added live. The wait is shortened too: on a laptop with 8 GB of memory, this message takes 25 seconds for the text, 59 for everything, questions included. A very long one takes several minutes. And in creative work, a vague word such as “modern” can make Sharp and Masterclass add a ready-made description, written in your name.</span><span class="fr">Tu regardes un enregistrement, pas l’IA en direct. Le résultat est vrai, sans retouche, sur un message choisi parce qu’il est bien sorti. Seules tes réponses s’ajoutent en direct. L’attente aussi est raccourcie : sur un portable de 8 Go de mémoire, ce message prend 30 secondes pour le texte, 67 pour tout, questions comprises. Un très long message prend plusieurs minutes. Et pour un travail de création, un mot vague comme « moderne » peut pousser Carré et Masterclass à ajouter une description toute prête, écrite à ta place.</span></p>
     </div>
   </div>
 </section>
 
 <section class="comment"><div class="large">
-  <h2><span class="en">What happens to your message.</span><span class="fr">Ce qui arrive à ton message.</span></h2>
+  <h2><span class="en">What goes on inside.</span><span class="fr">Ce qui se passe là-dedans.</span></h2>
   <div class="atelier" id="atelier">
     <div class="marches" role="tablist" aria-orientation="vertical" aria-label="Steps" data-fr-label="Étapes">
-      <button role="tab" id="t0" aria-controls="feuille"><b><span class="en">It reads.</span><span class="fr">Il lit.</span></b><span class="en">It looks for changes of mind and keeps the last one. It notes numbers and “don’ts”.</span><span class="fr">Il repère les changements d’avis et garde le dernier. Il note les chiffres et les interdits.</span></button>
-      <button role="tab" id="t1" aria-controls="feuille"><b><span class="en">It writes.</span><span class="fr">Il écrit.</span></b><span class="en">An AI on your PC writes the message again, clearly.</span><span class="fr">Une IA, sur ton PC, réécrit ton message clairement.</span></button>
-      <button role="tab" id="t2" aria-controls="feuille"><b><span class="en">It checks.</span><span class="fr">Il vérifie.</span></b><span class="en">Ordinary code looks for each point of your message. If one seems lost, a grey note says so.</span><span class="fr">Du code ordinaire cherche chaque point de ton message. Si l’un semble perdu, une note grise le dit.</span></button>
+      <button role="tab" id="t0" aria-controls="feuille"><b><span class="en">It reads.</span><span class="fr">Il lit.</span></b><span class="en">It looks for your changes of mind and keeps the last one. It writes down the numbers and the “don’ts”.</span><span class="fr">Il cherche tes changements d’avis et garde le dernier. Il note les chiffres et ce que tu ne veux surtout pas.</span></button>
+      <button role="tab" id="t1" aria-controls="feuille"><b><span class="en">It writes.</span><span class="fr">Il écrit.</span></b><span class="en">An AI on your PC says it again, clearly this time.</span><span class="fr">Une IA, sur ton PC, redit tout ça au propre.</span></button>
+      <button role="tab" id="t2" aria-controls="feuille"><b><span class="en">It checks.</span><span class="fr">Il vérifie.</span></b><span class="en">Ordinary code goes looking for each point you made. If one seems lost, a grey note tells you.</span><span class="fr">Du code tout bête recherche chaque point de ton message. Si l’un semble perdu, une note grise te prévient.</span></button>
     </div>
     <div class="feuille" id="feuille" role="tabpanel" tabindex="0" aria-labelledby="t0"></div>
   </div>
 </div></section>
 
+<section class="casse large" id="casse" hidden>
+  <h2><span class="en">Try to fool it.</span><span class="fr">Essaie de le piéger.</span></h2>
+  <p class="promesse"><span class="en">Click an underlined part to sabotage it. Then see if the check notices.</span><span class="fr">Clique sur un passage souligné pour le saboter. La vérification s’en rend compte, ou pas.</span></p>
+  <p class="texte"></p>
+  <div class="score" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+  <div class="verdict" role="status"></div>
+  <p class="petit"><span class="en">These answers were recorded from Torchon’s real checking code; there’s no AI on this page. I picked six changes by hand to show both sides, so this is not a success rate. In the app, the AI on your PC also takes a second look at some doubtful points. The measured test, which I ran myself: 200 faulty texts written by AIs, 135 flagged by a note, 5 corrected, 60 let through without a word.</span><span class="fr">Ces réponses viennent du vrai code de vérification, enregistrées : il n’y a pas d’IA dans cette page. J’ai choisi les six erreurs à la main pour montrer les deux côtés, donc ce n’est pas un taux de réussite. Dans l’appli, l’IA de ton PC revérifie aussi certains points douteux. Le test mesuré, que j’ai fait moi-même : 200 textes fautifs écrits par des IA, 135 signalés par une note, 5 corrigés, 60 passés sans un mot.</span></p>
+</section>
+
 <section class="large besoin">
-  <h2><span class="en">What it needs.</span><span class="fr">Ce qu’il lui faut.</span></h2>
+  <h2><span class="en">What you need.</span><span class="fr">Ce qu’il te faut.</span></h2>
   <dl>
-    <div><dt>Windows 11</dt><dd><span class="en">An Intel or AMD processor. Python 3.12 and Git, both free.</span><span class="fr">Un processeur Intel ou AMD. Python 3.12 et Git, tous deux gratuits.</span></dd></div>
-    <div><dt><span class="en">8 GB of memory</span><span class="fr">8 Go de mémoire</span></dt><dd><span class="en">Built and tested on a laptop with exactly that.</span><span class="fr">Construit et testé sur un portable qui n’a que ça.</span></dd></div>
-    <div><dt><span class="en">A 7.8 GB download</span><span class="fr">7,8 Go à télécharger</span></dt><dd><span class="en">Once, mostly the AI itself. Allow about 13 GB of free space.</span><span class="fr">Une seule fois, surtout l’IA elle-même. Prévois environ 13 Go libres.</span></dd></div>
-    <div><dt><span class="en">Your PC, not a server</span><span class="fr">Ton PC, pas un serveur</span></dt><dd><span class="en">Your text is rewritten on your computer. No account.</span><span class="fr">Ton texte est réécrit sur ton ordinateur. Pas de compte.</span></dd></div>
+    <div><dt>Windows 11</dt><dd><span class="en">With an Intel or AMD processor. Add Python 3.12 and Git, both free. Dictation also needs Microsoft Visual C++, often already there.</span><span class="fr">Avec un processeur Intel ou AMD. Ajoute Python 3.12 et Git, gratuits tous les deux. Pour dicter, il faut aussi Microsoft Visual C++, souvent déjà là.</span></dd></div>
+    <div><dt><span class="en">8 GB of memory</span><span class="fr">8 Go de mémoire</span></dt><dd><span class="en">It was built and tested on a laptop with exactly that.</span><span class="fr">Il a été construit et testé sur un portable qui n’a pas plus.</span></dd></div>
+    <div><dt><span class="en">A 7.8 GB download</span><span class="fr">7,8 Go à télécharger</span></dt><dd><span class="en">Just once, and it’s mostly the AI itself. Keep about 13 GB free.</span><span class="fr">Une seule fois, et c’est surtout l’IA. Garde environ 13 Go libres.</span></dd></div>
+    <div><dt><span class="en">Your PC, not a server</span><span class="fr">Ton PC, pas un serveur</span></dt><dd><span class="en">Your text is rewritten at home, no account needed. Your last ten messages stay there in plain text, until you erase them.</span><span class="fr">Ton texte est réécrit chez toi, sans compte. Tes dix derniers messages y restent en clair, jusqu’à ce que tu les effaces.</span></dd></div>
   </dl>
-  <p class="franc"><span class="en">Torchon can get things wrong. <span>Read the text before you send it.</span></span><span class="fr">Torchon peut se tromper. <span>Relis le texte avant de l’envoyer.</span></span></p>
+  <p class="franc"><span class="en">Torchon gets things wrong sometimes. <span>Read the text before you send it. And that slogan up top is a joke: my own tests show no better answers from the AI.</span></span><span class="fr">Torchon se trompe, parfois. <span>Relis avant d’envoyer. Et le slogan du haut est une blague : mes propres essais ne montrent pas de meilleures réponses de l’IA.</span></span></p>
 </section>
 
 <section class="fin"><div class="large">
-  <h2><span class="en">Free. Coming soon.</span><span class="fr">Gratuit. Bientôt.</span></h2>
-  <a class="ligne" href="https://github.com/sudoATN"><span class="en">Follow on GitHub</span><span class="fr">Suivre sur GitHub</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l8-8M6 5h7v7"/></svg></span></a>
+  <h2><span class="en">Free. In beta.</span><span class="fr">Gratuit. En bêta.</span></h2>
+  <p class="nom"><span class="en">So far, it has only been tried on a single PC. There’s no .exe: you install it from Terminal, with unsigned scripts. GitHub has all the steps.</span><span class="fr">Pour l’instant, il n’a été essayé que sur un seul PC. Pas de .exe : tu l’installes depuis le Terminal, avec des scripts non signés. Toutes les étapes sont sur GitHub.</span></p>
+  <p class="nom"><span class="en">In French, a “torchon” is a rag. It’s also what a teacher calls a messy page. Handy.</span><span class="fr">Un torchon, c’est un chiffon. C’est aussi ce que dit un prof devant une copie sale. Ça tombait bien.</span></p>
+  <a class="ligne" href="https://github.com/sudoATN/torchon"><span class="en">Get the beta on GitHub</span><span class="fr">Prendre la bêta sur GitHub</span><span class="trait"></span><span class="rond"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l8-8M6 5h7v7"/></svg></span></a>
 </div></section>
 </main>
 
 <footer class="large pied"><details><summary><span class="en">Credits</span><span class="fr">Crédits</span></summary>
   <p><span class="en">Ice photo: Anastasiia Starikova,</span><span class="fr">Photo de glace : Anastasiia Starikova,</span> <a href="https://commons.wikimedia.org/wiki/File:Пузыри_воздуха_в_байкальском_льду.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <span class="en">Cropped and colour graded, with a depth map made from it.</span><span class="fr">Recadrée, couleurs retouchées, avec une carte de profondeur faite à partir d’elle.</span></p>
-  <p><span class="en">Typeface: Inter,</span><span class="fr">Police : Inter,</span> <a href="../commun/OFL.txt">SIL Open Font License 1.1</a>.</p></details></footer>
-<script type="module" src="page.js?v=40"></script>
+  <p><span class="en">Typeface: Inter,</span><span class="fr">Police : Inter,</span> <a href="../commun/OFL.txt">SIL Open Font License 1.1</a>.</p>
+  <p><span class="en">No tracking and no cookies here. GitHub, which hosts this page, logs visitors’ IP addresses for security.</span><span class="fr">Ici, ni pistage ni cookies. GitHub, qui héberge cette page, enregistre l’adresse IP des visiteurs pour la sécurité.</span></p></details></footer>
+<script type="module" src="page.js?v=92"></script>
 </body>
 </html>
